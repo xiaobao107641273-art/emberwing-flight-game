@@ -5,17 +5,25 @@ for (let i = 0; i < 12; i++) {
   const a = i * 0.72;
   RING_ROUTE.push({ x: Math.sin(a) * (260 + i * 55), y: 120 + (i % 4) * 42, z: -i * 330 + 120 });
 }
-RING_ROUTE[7] = { x: 185, y: 168, z: -80 };
+// Ring 8 sits on the runway axis: plane, gold ring and runway threshold share one vanishing point.
+RING_ROUTE[7] = { x: 330, y: 168, z: -170 };
 function buildMissions(scene) {
   ringMeshes = []; isleLights = [];
   RING_ROUTE.forEach((p, i) => {
     const ring = new THREE.Mesh(
-      new THREE.TorusGeometry(46, 3.2, 12, 64),
+      new THREE.TorusGeometry(i === 7 ? 56 : 46, i === 7 ? 4.2 : 3.2, 12, 72),
       new THREE.MeshBasicMaterial({ color: i < 7 ? 0x37e08b : i === 7 ? 0xffc93c : 0xff8c5a })
     );
     ring.position.set(p.x, p.y, p.z);
-    ring.rotation.y = i * 0.72;
+    ring.rotation.y = i === 7 ? 0 : i * 0.72;
     scene.add(ring); ringMeshes.push(ring);
+    if (i === 7) for (let b = 0; b < 8; b++) {
+      const a = b * Math.PI / 4;
+      const beacon = new THREE.Mesh(new THREE.SphereGeometry(3.6, 10, 10),
+        new THREE.MeshBasicMaterial({ color: 0xfff2b0 }));
+      beacon.position.set(p.x + Math.cos(a) * 56, p.y + Math.sin(a) * 56, p.z);
+      scene.add(beacon);
+    }
     const glow = new THREE.PointLight(i < 7 ? 0xffb347 : 0x334466, i < 7 ? 2.2 : 0.25, 340);
     glow.position.set(p.x, 28, p.z - 60);
     scene.add(glow); isleLights.push(glow);

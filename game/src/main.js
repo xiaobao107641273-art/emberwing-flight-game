@@ -14,7 +14,9 @@ buildAircraft(scene);
 bindKeyboardAndMouseLook();
 function stageShot(name) {
   if (name === 'cover') {
-    Flight.pos.set(40, 155, 210); Flight.heading = 1.18; Flight.roll = -0.34; Flight.pitch = 0.03;
+    // Single vanishing point: aircraft lower-left, gold ring centred, runway converging through it.
+    Flight.pos.set(282, 158, 28); Flight.heading = 0.255; Flight.roll = -0.22; Flight.pitch = 0.02;
+    ringMeshes.forEach((r, i) => { if (i < 7) r.visible = false; }); // completed rings behind us
     Flight.speed = 148; Flight.fuel = 38; Flight.hull = 82; Flight.ringsLit = 7; Flight.score = 7420; Flight.darkIn = 222;
   } else if (name === 'cockpit') {
     cockpitView = true;
@@ -28,9 +30,15 @@ function stageShot(name) {
     setMission('cargo'); dropCargoWithWindDrift();
     cargoMesh.position.set(Flight.pos.x + 42, Flight.pos.y - 52, Flight.pos.z - 95);
   } else if (name === 'landing') {
-    Flight.pos.set(330, 18, -430); Flight.heading = 0; Flight.roll = 0.02; Flight.pitch = -0.03;
-    Flight.speed = 78; Flight.fuel = 44; Flight.hull = 88; Flight.ringsLit = 12; Flight.score = 12840; Flight.darkIn = 64;
+    Flight.pos.set(330, 26, -380); Flight.heading = 0; Flight.roll = 0.01; Flight.pitch = -0.02;
+    Flight.speed = 62; Flight.fuel = 44; Flight.hull = 88; Flight.ringsLit = 12; Flight.score = 12840; Flight.darkIn = 64;
+    for (let i = 0; i < 9; i++) { // touchdown tyre smoke
+      const puff = new THREE.Mesh(new THREE.SphereGeometry(4 + i * 1.1, 10, 8),
+        new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.5 - i * 0.04 }));
+      puff.position.set(330 + (i % 2 ? 7 : -7), 10 + i * 0.7, -366 + i * 9); puff.scale.y = 0.55; scene.add(puff);
+    }
     endMission(true, 'MISSION COMPLETE');
+    const msg = document.getElementById('msg'); msg.style.top = '33%'; msg.style.fontSize = '44px';
   }
 }
 if (shot) stageShot(shot);

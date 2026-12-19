@@ -4,36 +4,35 @@
 html,body{margin:0;height:100%;overflow:hidden;background:#1a1033;font-family:Arial,Helvetica,sans-serif;color:#fff}
 #game{position:fixed;inset:0}canvas{display:block}
 .hud{position:fixed;z-index:5;text-shadow:0 2px 6px #000}
-#banner{top:14px;left:50%;transform:translateX(-50%);text-align:center;background:rgba(20,10,40,.55);padding:8px 22px;border:2px solid #ffb347;border-radius:12px}
-#banner b{font-size:30px;letter-spacing:2px;color:#ffd27a}
-#banner span{display:block;font-size:17px;color:#fff}
-#warn{top:96px;left:50%;transform:translateX(-50%);font-size:22px;font-weight:900;color:#ffcf5c;background:rgba(90,30,0,.65);padding:5px 16px;border-radius:8px}
-#hud-left{top:18px;left:18px;background:rgba(10,10,30,.55);padding:10px 16px;border-radius:12px;border:1px solid #7fd4ff}
-#hud-right{top:18px;right:18px;text-align:right;background:rgba(10,10,30,.55);padding:10px 16px;border-radius:12px;border:1px solid #7fd4ff}
-.big{font-size:44px;font-weight:900;line-height:1.05;color:#bffcff}
-.lab{font-size:17px;font-weight:700;letter-spacing:2px;color:#ffd27a}
-#bars{left:18px;bottom:118px;width:300px;background:rgba(10,10,30,.55);padding:10px 14px;border-radius:12px}
-.bar{height:16px;background:#333;border-radius:8px;overflow:hidden;margin:4px 0 8px}
+#banner{top:10px;left:50%;transform:translateX(-50%);text-align:center;background:rgba(20,10,40,.45);padding:5px 18px;border:2px solid #ffb347;border-radius:10px}
+#banner b{font-size:24px;letter-spacing:2px;color:#ffd27a}
+#banner span{display:block;font-size:13px;color:#fff}
+#warn{top:72px;left:50%;transform:translateX(-50%);font-size:17px;font-weight:900;color:#ffcf5c;background:rgba(90,30,0,.65);padding:5px 16px;border-radius:8px}
+#hud-left{top:12px;left:12px;background:rgba(10,10,30,.45);padding:6px 12px;border-radius:10px;border:1px solid #7fd4ff}
+#hud-right{top:12px;right:12px;text-align:right;background:rgba(10,10,30,.45);padding:6px 12px;border-radius:10px;border:1px solid #7fd4ff}
+.big{font-size:29px;font-weight:900;line-height:1.05;color:#bffcff}
+.lab{font-size:12px;font-weight:700;letter-spacing:2px;color:#ffd27a}
+#bars{left:12px;bottom:104px;width:205px;background:rgba(10,10,30,.45);padding:7px 11px;border-radius:10px}
+.bar{height:11px;background:#333;border-radius:8px;overflow:hidden;margin:4px 0 8px}
 .fill{height:100%}
 #fuelFill{background:linear-gradient(90deg,#ff8c2e,#ffd27a);width:38%}
 #dmgFill{background:linear-gradient(90deg,#37e08b,#b6ff7a);width:82%}
-#instruments{left:50%;transform:translateX(-50%);bottom:10px;display:flex;gap:14px;background:rgba(8,8,24,.72);padding:10px 18px;border-radius:16px;border:2px solid #ffb347}
-.gauge{width:92px;height:92px;border-radius:50%;border:4px solid #d9f6ff;background:radial-gradient(circle at 50% 40%,#274b73,#0b1c33 70%);position:relative;text-align:center}
-.gauge b{position:absolute;left:0;right:0;bottom:12px;font-size:15px;color:#ffd27a}
-.gauge i{position:absolute;left:50%;top:50%;width:4px;height:36px;background:#ff5a3c;transform-origin:50% 0;border-radius:2px}
-.gauge em{position:absolute;left:0;right:0;top:18px;font-style:normal;font-size:24px;font-weight:900}
-#panel{right:18px;bottom:118px;width:290px;background:rgba(10,10,30,.6);padding:12px 16px;border-radius:12px;border:1px solid #ffb347;font-size:19px;line-height:1.45}
-#panel b{color:#ffd27a;font-size:22px}
+#instruments{left:50%;transform:translateX(-50%);bottom:8px;display:flex;gap:10px;align-items:center;background:rgba(8,8,24,.62);padding:7px 13px;border-radius:14px;border:2px solid #ffb347}
+.gauge{width:68px;height:68px;border-radius:50%;border:4px solid #d9f6ff;background:radial-gradient(circle at 50% 40%,#274b73,#0b1c33 70%);position:relative;text-align:center}
+.gauge b{position:absolute;left:0;right:0;bottom:7px;font-size:11px;color:#ffd27a}
+.gauge i{position:absolute;left:50%;top:50%;width:3px;height:26px;background:#ff5a3c;transform-origin:50% 0;border-radius:2px}
+.gauge em{position:absolute;left:0;right:0;top:11px;font-style:normal;font-size:18px;font-weight:900}
+#panel{right:12px;bottom:104px;width:225px;background:rgba(10,10,30,.5);padding:8px 12px;border-radius:10px;border:1px solid #ffb347;font-size:14px;line-height:1.4}
+#panel b{color:#ffd27a;font-size:17px}
 #msg{left:50%;top:42%;transform:translate(-50%,-50%);text-align:center;font-size:54px;font-weight:900;color:#ffd27a;display:none;background:rgba(10,5,30,.65);padding:24px 40px;border-radius:18px;border:3px solid #ffb347}
 #msg small{display:block;font-size:24px;color:#fff;margin-top:10px}
-#help{left:18px;top:210px;font-size:16px;background:rgba(10,10,30,.45);padding:8px 12px;border-radius:10px;line-height:1.5}
+#mapGauge{width:84px;height:84px;overflow:hidden;background:#123a5e}#minimap{width:84px;height:84px;display:block}
 </style></head><body>
 <div id="game"></div>
 <div class="hud" id="banner"><b>EMBERWING</b><span id="objective">RELIGHT 7/12 ISLES BEFORE DARK</span></div>
 <div class="hud" id="warn">LOW FUEL — LAND TO REFUEL</div>
 <div class="hud" id="hud-left"><div class="lab">ALTITUDE</div><div class="big" id="hud-altitude">1,240 FT</div><div class="lab">SPEED</div><div class="big" id="hud-speed">148 KT</div></div>
 <div class="hud" id="hud-right"><div class="lab">HEADING</div><div class="big" id="hud-heading">072°</div><div class="lab">DARK IN</div><div class="big" id="hud-dark">03:42</div></div>
-<div class="hud" id="help">W/S throttle · A/D roll · ↑/↓ pitch<br>Mouse look · Shift boost · F flaps<br>Space drop cargo · C cockpit · P pause</div>
 <div class="hud" id="bars"><div class="lab">FUEL</div><div class="bar"><div class="fill" id="fuelFill"></div></div><div class="lab">HULL</div><div class="bar"><div class="fill" id="dmgFill"></div></div></div>
 <div class="hud" id="panel"><b id="missionName">RING RUN</b><br><span id="missionText">Fly through the golden ring to light the isle below.</span><br><span id="scoreText">Score 7,420 · Rings 7/12</span></div>
 <div class="hud" id="instruments">
@@ -41,6 +40,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1a1033;font-family:Ar
 <div class="gauge"><em id="gSpd">148</em><i id="nSpd"></i><b>SPD KT</b></div>
 <div class="gauge"><em id="gHdg">072</em><i id="nHdg"></i><b>HDG</b></div>
 <div class="gauge"><em id="gAtt">▲</em><i id="nAtt"></i><b>ATTITUDE</b></div>
+<div class="gauge" id="mapGauge"><canvas id="minimap" width="168" height="168"></canvas></div>
 </div>
 <div class="hud" id="msg"></div>
 <script src="lib/three.min.js"></script>

@@ -7,7 +7,7 @@ renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
 renderer.setSize(innerWidth, innerHeight);
 document.getElementById('game').appendChild(renderer.domElement);
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, 0.5, 9000);
+const camera = new THREE.PerspectiveCamera(64, innerWidth / innerHeight, 0.5, 9000);
 buildDuskArchipelago(scene);
 buildMissions(scene);
 buildAircraft(scene);

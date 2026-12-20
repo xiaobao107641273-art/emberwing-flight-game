@@ -3,18 +3,32 @@ let townLightMeshes = [];
 function seededRandom(seed) { let s = seed; return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
 function buildDuskArchipelago(scene) {
   const rnd = seededRandom(7);
-  scene.fog = new THREE.Fog(0xd9a0b8, 1100, 4600);
-  const sky = new THREE.Mesh(new THREE.SphereGeometry(4200, 24, 16),
-    new THREE.MeshBasicMaterial({ color: 0xc98fc0, side: THREE.BackSide }));
+  scene.fog = new THREE.Fog(0xf2c9a8, 1300, 4800);
+  // Gradient dawn dome: deep blue zenith melting into a warm horizon band.
+  const skyGeo = new THREE.SphereGeometry(4200, 24, 16);
+  const skyPos = skyGeo.attributes.position, skyCols = [];
+  const zenith = new THREE.Color(0x3a6fb8), midSky = new THREE.Color(0x9fc3e8), horizon = new THREE.Color(0xffd9a8);
+  for (let v = 0; v < skyPos.count; v++) {
+    const t = Math.max(0, Math.min(1, skyPos.getY(v) / 4200 * 0.5 + 0.5));
+    const c = t < 0.52 ? horizon.clone().lerp(midSky, t / 0.52) : midSky.clone().lerp(zenith, (t - 0.52) / 0.48);
+    skyCols.push(c.r, c.g, c.b);
+  }
+  skyGeo.setAttribute('color', new THREE.Float32BufferAttribute(skyCols, 3));
+  const sky = new THREE.Mesh(skyGeo,
+    new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false }));
   scene.add(sky);
   const sun = new THREE.Mesh(new THREE.CircleGeometry(260, 40), new THREE.MeshBasicMaterial({ color: 0xfff0b8 }));
   sun.position.set(330, 300, -2800); scene.add(sun); // sunset sits in the vanishing point, behind the ring
   const halo = new THREE.Mesh(new THREE.CircleGeometry(430, 40),
-    new THREE.MeshBasicMaterial({ color: 0xffc38a, transparent: true, opacity: 0.45 }));
+    new THREE.MeshBasicMaterial({ color: 0xffe0b0, transparent: true, opacity: 0.22, fog: false }));
   halo.position.set(330, 300, -2850); scene.add(halo);
   const sea = new THREE.Mesh(new THREE.PlaneGeometry(7000, 7000),
-    new THREE.MeshLambertMaterial({ color: 0x3f8fc9 }));
+    new THREE.MeshLambertMaterial({ color: 0x2e7fb8, emissive: 0x0a2e4a }));
   sea.rotation.x = -Math.PI / 2; sea.position.y = -2; scene.add(sea);
+  // Sun glitter path on the water leads the eye down the runway axis.
+  const glitter = new THREE.Mesh(new THREE.PlaneGeometry(340, 3200),
+    new THREE.MeshBasicMaterial({ color: 0xffd9a0, transparent: true, opacity: 0.28 }));
+  glitter.rotation.x = -Math.PI / 2; glitter.position.set(330, 0.5, -1700); scene.add(glitter);
   scene.add(new THREE.AmbientLight(0xffe6c4, 1.7));
   const dusk = new THREE.DirectionalLight(0xffc98a, 2.5);
   dusk.position.set(700, 900, -900); scene.add(dusk);
@@ -97,13 +111,20 @@ function buildRunway(scene) {
   isle.position.set(330, -4, -500); scene.add(isle);
 }
 function buildClouds(scene, rnd) {
-  for (let i = 0; i < 42; i++) {
-    const cloud = new THREE.Mesh(new THREE.SphereGeometry(46 + rnd() * 70, 10, 8),
-      new THREE.MeshBasicMaterial({ color: 0xfff0f4, transparent: true, opacity: 0.85 }));
-    cloud.scale.y = 0.3;
-    let cx = (rnd() - 0.5) * 3600;
-    if (Math.abs(cx - 330) < 420) cx += cx < 330 ? -560 : 560; // keep the vanishing point clear
-    cloud.position.set(cx, 430 + rnd() * 240, -rnd() * 3600 + 500);
+  // Puff-cluster cumulus: overlapping spheres with warm-lit tops, not flat pancakes.
+  const puffMat = new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: 0xffe2c4, transparent: true, opacity: 0.95 });
+  for (let i = 0; i < 26; i++) {
+    const cloud = new THREE.Group();
+    const puffs = 4 + Math.floor(rnd() * 3);
+    for (let p = 0; p < puffs; p++) {
+      const puff = new THREE.Mesh(new THREE.SphereGeometry(34 + rnd() * 46, 12, 10), puffMat);
+      puff.position.set((p - puffs / 2) * 44 + (rnd() - 0.5) * 24, (rnd() - 0.5) * 22, (rnd() - 0.5) * 40);
+      puff.scale.y = 0.62;
+      cloud.add(puff);
+    }
+    let cx = (rnd() - 0.5) * 3800;
+    if (Math.abs(cx - 330) < 480) cx += cx < 330 ? -620 : 620; // keep the vanishing point clear
+    cloud.position.set(cx, 470 + rnd() * 260, -rnd() * 3600 + 500);
     scene.add(cloud);
   }
 }

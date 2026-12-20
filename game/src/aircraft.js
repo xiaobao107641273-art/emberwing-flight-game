@@ -11,22 +11,30 @@ function buildAircraft(scene) {
   nose.rotation.x = -Math.PI / 2; nose.position.z = -21; aircraft.add(nose);
   const stripe = new THREE.Mesh(new THREE.CylinderGeometry(4.75, 3.4, 12, 14), orange);
   stripe.rotation.x = Math.PI / 2; stripe.position.z = 4; aircraft.add(stripe);
-  const canopy = new THREE.Mesh(new THREE.SphereGeometry(4.1, 14, 10),
-    new THREE.MeshLambertMaterial({ color: 0x7fd4ff, transparent: true, opacity: 0.85 }));
-  canopy.scale.set(0.85, 0.72, 1.7); canopy.position.set(0, 3.6, -4); aircraft.add(canopy);
-  const wing = new THREE.Mesh(new THREE.BoxGeometry(58, 1.1, 9), orange);
-  wing.position.set(0, 0.6, -3); aircraft.add(wing);
+  const canopy = new THREE.Mesh(new THREE.SphereGeometry(4.3, 16, 12),
+    new THREE.MeshLambertMaterial({ color: 0x18324e, emissive: 0x2a5a8a }));
+  canopy.scale.set(0.88, 0.78, 1.85); canopy.position.set(0, 3.8, -4); aircraft.add(canopy);
+  // White tapered wing with orange cheatline: reads as a built aircraft, not a slab.
+  const wingShape = new THREE.Shape();
+  wingShape.moveTo(-30, 2.2); wingShape.lineTo(-30, -2.6); wingShape.lineTo(0, -5.2);
+  wingShape.lineTo(30, -2.6); wingShape.lineTo(30, 2.2); wingShape.lineTo(0, 4.6); wingShape.closePath();
+  const wing = new THREE.Mesh(new THREE.ExtrudeGeometry(wingShape, { depth: 1.1, bevelEnabled: false }), white);
+  wing.rotation.x = Math.PI / 2; wing.position.set(0, 1.2, -3); aircraft.add(wing);
+  const cheatline = new THREE.Mesh(new THREE.BoxGeometry(56, 0.5, 1.6), orange);
+  cheatline.position.set(0, 1.45, -6.4); aircraft.add(cheatline);
   [-29, 29].forEach(x => {
-    const tip = new THREE.Mesh(new THREE.BoxGeometry(5, 2.4, 9), white);
+    const tip = new THREE.Mesh(new THREE.BoxGeometry(5, 2.6, 5.4), orange);
     tip.position.set(x, 1.4, -3); aircraft.add(tip);
     const lamp = new THREE.Mesh(new THREE.SphereGeometry(1.7, 10, 10),
       new THREE.MeshBasicMaterial({ color: x < 0 ? 0xff3344 : 0x33ff77 }));
     lamp.position.set(x, 2.4, -3); aircraft.add(lamp); navLights.push(lamp);
   });
-  const tailWing = new THREE.Mesh(new THREE.BoxGeometry(20, 0.9, 6), orange);
+  const tailWing = new THREE.Mesh(new THREE.BoxGeometry(20, 0.9, 6), white);
   tailWing.position.set(0, 2.2, 16); aircraft.add(tailWing);
-  const fin = new THREE.Mesh(new THREE.BoxGeometry(0.9, 11, 7), orange);
+  const fin = new THREE.Mesh(new THREE.BoxGeometry(0.9, 11, 7), white);
   fin.position.set(0, 6, 16); aircraft.add(fin);
+  const finTip = new THREE.Mesh(new THREE.BoxGeometry(1.1, 4, 7.2), orange);
+  finTip.position.set(0, 10.4, 16); aircraft.add(finTip);
   propeller = new THREE.Group();
   const bladeGeo = new THREE.BoxGeometry(1.6, 25, 0.5);
   const blade1 = new THREE.Mesh(bladeGeo, dark);
@@ -35,8 +43,14 @@ function buildAircraft(scene) {
     new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.18, side: THREE.DoubleSide }));
   propeller.add(blade1, blade2, disc);
   propeller.position.z = -26; aircraft.add(propeller);
-  const gear = new THREE.Mesh(new THREE.BoxGeometry(12, 1, 3), dark);
-  gear.position.set(0, -5.4, -2); aircraft.add(gear);
+  [-5.5, 5.5].forEach(x => { // fixed gear legs and wheels
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, 6, 8), dark);
+    leg.position.set(x, -6, -2); aircraft.add(leg);
+    const wheel = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.4, 1.4, 14), dark);
+    wheel.rotation.z = Math.PI / 2; wheel.position.set(x, -9.2, -2); aircraft.add(wheel);
+    const spat = new THREE.Mesh(new THREE.BoxGeometry(2.2, 3.4, 7), orange);
+    spat.position.set(x, -8.2, -2); aircraft.add(spat);
+  });
   scene.add(aircraft);
   const trailGeo = new THREE.BufferGeometry();
   trailGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(90 * 3), 3));

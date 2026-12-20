@@ -13,11 +13,11 @@ buildMissions(scene);
 buildAircraft(scene);
 bindKeyboardAndMouseLook();
 function stageShot(name) {
-  if (trailPoints) trailPoints.visible = false; // contrail points balloon near the staged camera
+  if (trailPoints) trailPoints.visible = false; // point sprites balloon near the staged camera
   if (name === 'cover') {
-    // Rear three-quarter chase: big banked plane lower-left, gold ring and runway on one vanishing point.
+    // Low rear three-quarter chase: fuselage, canopy and gear read in 3D, ring and runway ahead.
     Flight.pos.set(282, 158, 28); Flight.heading = 0.255; Flight.roll = -0.22; Flight.pitch = 0.02;
-    chaseDist = 60; chaseHeight = 17; chaseSide = 20; lookAhead = 125;
+    chaseDist = 70; chaseHeight = 9; chaseSide = 26; lookAhead = 155;
     ringMeshes.forEach((r, i) => { if (i < 7) r.visible = false; }); // completed rings behind us
     Flight.speed = 148; Flight.fuel = 38; Flight.hull = 82; Flight.ringsLit = 7; Flight.score = 7420; Flight.darkIn = 222;
   } else if (name === 'cockpit') {

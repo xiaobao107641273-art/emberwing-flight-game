@@ -17,6 +17,9 @@ function buildMissions(scene) {
     ring.position.set(p.x, p.y, p.z);
     ring.rotation.y = i === 7 ? 0 : i * 0.72;
     scene.add(ring); ringMeshes.push(ring);
+    const haloRing = new THREE.Mesh(new THREE.TorusGeometry(i === 7 ? 63 : 52, 2.2, 8, 72),
+      new THREE.MeshBasicMaterial({ color: 0xffd27a, transparent: true, opacity: i === 7 ? 0.38 : 0.0 }));
+    haloRing.position.copy(ring.position); haloRing.rotation.y = ring.rotation.y; scene.add(haloRing);
     if (i === 7) for (let b = 0; b < 8; b++) {
       const a = b * Math.PI / 4;
       const beacon = new THREE.Mesh(new THREE.SphereGeometry(3.6, 10, 10),

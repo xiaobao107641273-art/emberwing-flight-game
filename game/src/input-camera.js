@@ -1,5 +1,6 @@
 // Keyboard and mouse: throttle, roll, pitch, look, cockpit toggle.
 const Keys = {};
+let chaseDist = 86, chaseHeight = 30, chaseSide = 0, lookAhead = 190;
 let cockpitView = false, mouseLook = { x: 0, y: 0 }, dragging = false;
 function bindKeyboardAndMouseLook() {
   const map = { KeyW: 'w', KeyS: 's', KeyA: 'a', KeyD: 'd', ArrowUp: 'up', ArrowDown: 'down', ShiftLeft: 'shift', ShiftRight: 'shift' };
@@ -42,11 +43,12 @@ function updateChaseAndCockpitCamera(camera) {
     aircraft.visible = false;
   } else {
     aircraft.visible = true;
-    const offset = back.clone().multiplyScalar(-86);
-    offset.y = 30 + mouseLook.y * 46;
+    const offset = back.clone().multiplyScalar(-chaseDist);
+    offset.y = chaseHeight + mouseLook.y * 46;
+    offset.add(new THREE.Vector3(Math.cos(Flight.heading), 0, Math.sin(Flight.heading)).multiplyScalar(chaseSide));
     const side = new THREE.Vector3(Math.cos(Flight.heading), 0, Math.sin(Flight.heading)).multiplyScalar(mouseLook.x * 52);
     camera.position.copy(Flight.pos).add(offset).add(side);
-    const look = Flight.pos.clone().add(back.multiplyScalar(190));
+    const look = Flight.pos.clone().add(back.multiplyScalar(lookAhead));
     look.y += 8;
     camera.lookAt(look);
   }
